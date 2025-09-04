@@ -1,0 +1,13 @@
+app:
+  sqs:
+    endpoint: http://localhost:4566
+    region: sa-east-1
+    queueUrl: http://localhost:4566/000000000000/conta-bancaria-criada
+    waitSeconds: 20
+    maxMessages: 10
+    accessKey: "test"
+    secretKey: "test"
+
+
+management:
+  endpoints.web.exposure.include: health,info,metrics,prometheus,scheduledtasks

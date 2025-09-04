@@ -1,0 +1,22 @@
+app:
+  sqs:
+    # dentro da rede do compose, use o hostname do serviço
+    endpoint: "http://localstack:4566"
+    region: "sa-east-1"
+    queueUrl: "http://localstack:4566/000000000000/conta-bancaria-criada"
+    waitSeconds: 20
+    maxMessages: 10
+    visibilitySeconds: 30
+    accessKey: "test"
+    secretKey: "test"
+
+spring:
+  task:
+    scheduling:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,scheduledtasks
